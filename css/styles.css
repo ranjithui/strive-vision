@@ -1907,3 +1907,19 @@ button { font: inherit; color: inherit; }
   .brief-send { min-height: 50px; }
   .brief-note { width: 100%; max-width: none; text-align: center; font-size: .76rem; }
 }
+
+/* ---------- Hero copy centered on phones ---------- */
+@media (max-width: 560px) {
+  .hero .hero-copy { align-items: center; text-align: center; }
+  .hero .hero-copy > * { margin-inline: auto; }
+  .hero .hero-kicker { justify-content: center; gap: 8px; }
+  .hero .hero-kicker::before { content: ""; width: 14px; height: 1px; background: currentColor; opacity: .5; flex: none; }
+  .hero .hero-kicker::after { flex: none; width: 14px; min-width: 0; }
+  .hero .hero-title { text-align: center; }
+  .hero .swoosh { margin: 6px auto 0; width: min(260px, 62%); }
+  .hero .hero-lede { max-width: 32ch; text-align: center; }
+  .hero .hero-ctas { justify-content: center; }
+  .hero .hero-ctas .btn { padding: 0 12px 0 13px; font-size: clamp(.68rem, 3.2vw, .92rem); }
+  .hero .play-btn { flex: 0 1 auto; font-size: clamp(.68rem, 3.2vw, .92rem); }
+  .hero .play-btn .ring { width: 32px; height: 32px; }
+}
