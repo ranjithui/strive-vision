@@ -50,7 +50,6 @@
     return { build: build, el: el };
   }
 
-  rail(document.querySelector('.svc-grid'));
   rail(document.querySelector('.ind-list'));
   rail(document.querySelector('.pj-steps'));
   var work = rail(document.getElementById('workGrid'));
@@ -65,6 +64,17 @@
         work.el.scrollTo({ left: 0, behavior: 'smooth' });
         work.build();
       }, 320);
+    });
+  });
+
+  /* ---------- Services (phones): tap outside the details sheet to close it ---------- */
+  document.querySelectorAll('.svc').forEach(function (li) {
+    li.addEventListener('click', function (e) {
+      if (e.target === li && li.classList.contains('is-open')) li.querySelector('.svc-close').click();
+    });
+    var link = li.querySelector('.svc-link');
+    if (link) link.addEventListener('click', function () {
+      if (li.classList.contains('is-open')) li.querySelector('.svc-close').click();
     });
   });
 

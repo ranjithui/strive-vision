@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strive Vision Technologies</title>
+  <meta name="description" content="Strive Vision plans and builds digital marketing, websites and software, branding, video, AI automation and print under one roof.">
+  <script>
+    // Dark mode is the default; a visitor's own choice from the toggle is remembered.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('sv-theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,700;1,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=5">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+<link rel="stylesheet" href="services-compact.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- shared SVG gradients -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#3B82F6"/>
+      </linearGradient>
+      <linearGradient id="iconGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#3B82F6"/>
+      </linearGradient>
+      <linearGradient id="swooshGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/><stop offset=".4" stop-color="#8B5CF6"/><stop offset="1" stop-color="#3B82F6" stop-opacity=".2"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="site-header is-scrolled">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Strive Vision Technologies home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 4 L36 33 H4 Z" fill="none" stroke="url(#logoGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M20 14 L28 28 H12 Z" fill="none" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linejoin="round" opacity=".85"/>
+        </svg>
+        <span class="brand-text"><strong>Strive Vision</strong><small>TECHNOLOGIES</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#process">Process</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <a class="btn btn-solid btn-sm hide-sm" href="#contact">Start a Project
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header><main style="padding-top:0"><section class="section svc-section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head section-head-center">
+          <p class="eyebrow">Our services</p>
+          <h2 id="services-title">Six Disciplines. <span class="grad-text">One Operating Model.</span></h2>
+          <p>A fully integrated digital team to build your brand, grow your reach and drive real business results, all from one shared plan.</p>
+        </div>
+
+        <ul class="svc-grid" id="serviceList">
+
+          <!-- 1. Digital Marketing -->
+          <li class="svc" id="svc-marketing" style="--c: var(--c1)">
+            <article class="svc-card">
+              <div class="svc-media" aria-hidden="true">
+                <div class="svc-art">
+                  <svg class="scene" viewBox="0 0 400 236">
+                    <g class="fl">
+                      <rect class="pn" x="30" y="30" width="240" height="168" rx="14"/>
+                      <rect class="ink" x="48" y="48" width="64" height="8" rx="4"/>
+                      <rect class="ink o5" x="48" y="62" width="40" height="5" rx="2.5"/>
+                      <rect class="sf" x="196" y="44" width="58" height="22" rx="11"/>
+                      <text class="tx tx-ac" x="225" y="59" text-anchor="middle">+248%</text>
+                      <line class="grid-l" x1="48" y1="182" x2="186" y2="182"/>
+                      <g class="bars">
+                        <rect class="ac o4" x="52" y="150" width="15" height="32" rx="3"/>
+                        <rect class="ac o4" x="74" y="134" width="15" height="48" rx="3"/>
+                        <rect class="ac o4" x="96" y="142" width="15" height="40" rx="3"/>
+                        <rect class="ac o4" x="118" y="118" width="15" height="64" rx="3"/>
+                        <rect class="ac" x="140" y="124" width="15" height="58" rx="3"/>
+                        <rect class="ac" x="162" y="94" width="15" height="88" rx="3"/>
+                      </g>
+                      <polyline class="trend" points="59,138 81,122 103,130 125,104 147,112 169,80"/>
+                      <circle class="ac" cx="169" cy="80" r="4"/>
+                      <circle class="ring-bg" cx="226" cy="134" r="24"/>
+                      <circle class="ring" cx="226" cy="134" r="24" pathLength="100"/>
+                      <text class="tx" x="226" y="138" text-anchor="middle">72%</text>
+                      <rect class="ink o5" x="204" y="170" width="44" height="5" rx="2.5"/>
+                    </g>
+                    <g class="fl fl-2">
+                      <rect class="pn sh" x="282" y="52" width="94" height="112" rx="12"/>
+                      <circle class="sf" cx="300" cy="72" r="9"/>
+                      <rect class="ink" x="314" y="66" width="44" height="5" rx="2.5"/>
+                      <rect class="ink o5" x="314" y="75" width="28" height="4" rx="2"/>
+                      <rect class="sf" x="292" y="88" width="74" height="40" rx="7"/>
+                      <path class="ac o6" d="M296 124l18-18 12 12 8-8 26 14z"/>
+                      <path class="heart" d="M300 146c-4-3-8-6-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-4 7-8 10z"/>
+                      <text class="tx sm" x="314" y="150">2.4k</text>
+                    </g>
+                    <g class="fl fl-3">
+                      <rect class="pn sh" x="250" y="170" width="124" height="30" rx="15"/>
+                      <circle class="ok" cx="268" cy="185" r="5"/>
+                      <text class="tx sm" x="280" y="189">New lead · just now</text>
+                    </g>
+                  </svg>
+                  <svg class="svc-wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 40V20C70 42 150 4 240 16S350 34 400 6V40Z"/></svg>
+                </div>
+                <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5L12 18V6L6.5 9.5H4a1 1 0 0 0-1 1z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>
+              </div>
+              <div class="svc-body">
+                <h3 class="svc-title">Digital <span>Marketing</span></h3>
+                <p class="svc-desc">SEO, social media and paid campaigns that turn attention into qualified leads.</p>
+                <button class="svc-open" type="button" aria-expanded="false" aria-controls="svc-marketing-more">
+                  <span class="sr-only">What's included in Digital Marketing</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <ul class="svc-tags"><li>SEO</li><li>Social Media</li><li>Performance Ads</li></ul>
+              </div>
+              <div class="svc-detail" id="svc-marketing-more" inert>
+                <button class="svc-close" type="button"><span class="sr-only">Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <p class="svc-detail-kicker">What's included</p>
+                <h4>Digital <span>Marketing</span></h4>
+                <dl>
+                  <div><dt>SEO</dt><dd>Technical audits, content plans and link building that move you up for the searches your buyers actually make.</dd></div>
+                  <div><dt>Social media management</dt><dd>Calendars, content and community management across Instagram, LinkedIn, YouTube and more.</dd></div>
+                  <div><dt>Performance marketing</dt><dd>Google, Meta and LinkedIn campaigns run against cost per lead, not impressions.</dd></div>
+                </dl>
+                <a class="svc-link" href="#contact">Plan a marketing project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </li>
+
+          <!-- 2. Web & Software Development -->
+          <li class="svc" id="svc-web" style="--c: var(--c2)">
+            <article class="svc-card">
+              <div class="svc-media" aria-hidden="true">
+                <div class="svc-art">
+                  <svg class="scene" viewBox="0 0 400 236">
+                    <g class="fl">
+                      <rect class="pn" x="24" y="26" width="244" height="170" rx="14"/>
+                      <line class="grid-l" x1="24" y1="50" x2="268" y2="50"/>
+                      <circle cx="40" cy="38" r="3.5" fill="#FF6B6B"/><circle cx="51" cy="38" r="3.5" fill="#FFC24B"/><circle cx="62" cy="38" r="3.5" fill="#3DDC84"/>
+                      <rect class="sf" x="80" y="32" width="128" height="12" rx="6"/>
+                      <rect class="ink" x="40" y="66" width="88" height="9" rx="4.5"/>
+                      <rect class="ink" x="40" y="80" width="64" height="9" rx="4.5"/>
+                      <rect class="ink o5" x="40" y="96" width="78" height="5" rx="2.5"/>
+                      <rect class="ac" x="40" y="110" width="46" height="15" rx="7.5"/>
+                      <rect class="sf" x="140" y="62" width="112" height="64" rx="9"/>
+                      <circle class="ac o6" cx="196" cy="94" r="16"/>
+                      <rect class="sf" x="40" y="140" width="64" height="42" rx="8"/>
+                      <rect class="sf" x="112" y="140" width="64" height="42" rx="8"/>
+                      <circle class="ac" cx="54" cy="154" r="5"/><circle class="ac" cx="126" cy="154" r="5"/>
+                      <rect class="ink o5" x="48" y="166" width="40" height="4" rx="2"/><rect class="ink o5" x="120" y="166" width="40" height="4" rx="2"/>
+                    </g>
+                    <g class="fl fl-2">
+                      <rect class="dk sh" x="196" y="78" width="180" height="132" rx="14"/>
+                      <circle cx="212" cy="92" r="3" fill="#FF6B6B"/><circle cx="222" cy="92" r="3" fill="#FFC24B"/><circle cx="232" cy="92" r="3" fill="#3DDC84"/>
+                      <g class="code">
+                        <rect x="212" y="108" width="34" height="6" rx="3" fill="#F472B6"/><rect x="250" y="108" width="52" height="6" rx="3" fill="#93C5FD"/>
+                        <rect x="224" y="122" width="40" height="6" rx="3" fill="#5EEAD4"/><rect x="268" y="122" width="62" height="6" rx="3" fill="#E2E8F0" opacity=".55"/>
+                        <rect x="224" y="136" width="28" height="6" rx="3" fill="#FBBF24"/><rect x="256" y="136" width="44" height="6" rx="3" fill="#93C5FD"/>
+                        <rect x="236" y="150" width="70" height="6" rx="3" fill="#E2E8F0" opacity=".55"/>
+                        <rect x="224" y="164" width="48" height="6" rx="3" fill="#C4B5FD"/><rect x="276" y="164" width="30" height="6" rx="3" fill="#5EEAD4"/>
+                        <rect x="212" y="178" width="22" height="6" rx="3" fill="#F472B6"/>
+                      </g>
+                      <rect class="caret" x="238" y="177" width="2" height="9" fill="#E2E8F0"/>
+                    </g>
+                    <g class="fl fl-3">
+                      <circle class="pn sh" cx="340" cy="44" r="22"/>
+                      <circle class="ring-bg" cx="340" cy="44" r="15"/>
+                      <circle class="ring ring-ok" cx="340" cy="44" r="15" pathLength="100"/>
+                      <text class="tx sm" x="340" y="48" text-anchor="middle">100</text>
+                    </g>
+                  </svg>
+                  <svg class="svc-wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 40V12C80 34 160 30 230 14S340 4 400 22V40Z"/></svg>
+                </div>
+                <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+              </div>
+              <div class="svc-body">
+                <h3 class="svc-title">Web &amp; Software <span>Development</span></h3>
+                <p class="svc-desc">Websites, web apps and custom software built around how your business really works.</p>
+                <button class="svc-open" type="button" aria-expanded="false" aria-controls="svc-web-more">
+                  <span class="sr-only">What's included in Web and Software Development</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <ul class="svc-tags"><li>Websites</li><li>Web Apps</li><li>Custom Software</li></ul>
+              </div>
+              <div class="svc-detail" id="svc-web-more" inert>
+                <button class="svc-close" type="button"><span class="sr-only">Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <p class="svc-detail-kicker">What's included</p>
+                <h4>Web &amp; Software <span>Development</span></h4>
+                <dl>
+                  <div><dt>Website development</dt><dd>Fast marketing sites, e-commerce stores and CMS builds your team can update without calling us.</dd></div>
+                  <div><dt>Custom software development</dt><dd>Web apps, portals, dashboards and mobile apps built around how your business already works.</dd></div>
+                </dl>
+                <a class="svc-link" href="#contact">Plan a build <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </li>
+
+          <!-- 3. Branding & Creative -->
+          <li class="svc" id="svc-branding" style="--c: var(--c3)">
+            <article class="svc-card">
+              <div class="svc-media" aria-hidden="true">
+                <div class="svc-art">
+                  <svg class="scene" viewBox="0 0 400 236">
+                    <g class="fl">
+                      <rect class="pn" x="26" y="26" width="152" height="178" rx="14"/>
+                      <circle class="guide" cx="102" cy="96" r="44"/>
+                      <circle class="guide" cx="102" cy="96" r="26"/>
+                      <line class="guide" x1="40" y1="96" x2="164" y2="96"/>
+                      <line class="guide" x1="102" y1="40" x2="102" y2="152"/>
+                      <g class="logo-draw">
+                        <polygon class="ac" points="76,124 102,62 128,124"/>
+                        <polygon class="pn-fill" points="94,124 102,104 110,124"/>
+                      </g>
+                      <rect class="ink" x="66" y="160" width="72" height="9" rx="4.5"/>
+                      <rect class="ink o5" x="80" y="176" width="44" height="5" rx="2.5"/>
+                    </g>
+                    <g class="fl fl-2">
+                      <rect class="pn" x="190" y="26" width="184" height="84" rx="14"/>
+                      <text class="tx-type" x="206" y="88">Aa</text>
+                      <rect class="ink" x="280" y="50" width="78" height="7" rx="3.5"/>
+                      <rect class="ink o5" x="280" y="64" width="62" height="5" rx="2.5"/>
+                      <rect class="ink o5" x="280" y="76" width="70" height="5" rx="2.5"/>
+                      <rect class="ink o5" x="280" y="88" width="50" height="5" rx="2.5"/>
+                    </g>
+                    <g class="fl fl-3">
+                      <rect class="pn" x="190" y="122" width="88" height="82" rx="14"/>
+                      <rect class="ac" x="202" y="134" width="14" height="58" rx="4"/>
+                      <rect x="220" y="134" width="14" height="58" rx="4" fill="#6366F1"/>
+                      <rect x="238" y="134" width="14" height="58" rx="4" fill="#F472B6"/>
+                      <rect x="256" y="134" width="14" height="58" rx="4" fill="#FBBF24"/>
+                    </g>
+                    <g class="fl fl-2">
+                      <g transform="rotate(-10 334 168)">
+                        <rect class="pn sh" x="290" y="140" width="86" height="54" rx="7"/>
+                        <rect class="dk sh" x="296" y="130" width="86" height="54" rx="7"/>
+                        <polygon class="ac" points="308,170 316,150 324,170"/>
+                        <rect x="332" y="156" width="38" height="5" rx="2.5" fill="#fff" opacity=".75"/>
+                        <rect x="332" y="166" width="24" height="4" rx="2" fill="#fff" opacity=".4"/>
+                      </g>
+                    </g>
+                  </svg>
+                  <svg class="svc-wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 40V8C60 26 140 36 220 20S350 4 400 18V40Z"/></svg>
+                </div>
+                <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 2.5l9 4.5-9 4.5L3 7z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg></span>
+              </div>
+              <div class="svc-body">
+                <h3 class="svc-title">Branding &amp; <span>Creative</span></h3>
+                <p class="svc-desc">Strategy, identity and creative assets that make your brand impossible to ignore.</p>
+                <button class="svc-open" type="button" aria-expanded="false" aria-controls="svc-branding-more">
+                  <span class="sr-only">What's included in Branding and Creative</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <ul class="svc-tags"><li>Brand Identity</li><li>Brand Strategy</li><li>Graphic Design</li></ul>
+              </div>
+              <div class="svc-detail" id="svc-branding-more" inert>
+                <button class="svc-close" type="button"><span class="sr-only">Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <p class="svc-detail-kicker">What's included</p>
+                <h4>Branding &amp; <span>Creative</span></h4>
+                <dl>
+                  <div><dt>Brand identity</dt><dd>Logos, colour, type and full brand guidelines, ready for every format you will need.</dd></div>
+                  <div><dt>Brand strategy</dt><dd>Positioning, audience research and messaging, so every channel starts from the same story.</dd></div>
+                  <div><dt>Graphic design</dt><dd>Campaign creative, decks, social assets and everything in between.</dd></div>
+                </dl>
+                <a class="svc-link" href="#contact">Plan a brand project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </li>
+
+          <!-- 4. Video Production -->
+          <li class="svc" id="svc-video" style="--c: var(--c4)">
+            <article class="svc-card">
+              <div class="svc-media" aria-hidden="true">
+                <div class="svc-art">
+                  <svg class="scene" viewBox="0 12 400 236">
+                    <g class="fl">
+                      <rect class="pn" x="24" y="22" width="352" height="150" rx="14"/>
+                      <rect class="sf" x="34" y="32" width="332" height="130" rx="8"/>
+                      <circle class="ac o25" cx="300" cy="66" r="34"/>
+                      <line class="guide" x1="145" y1="32" x2="145" y2="162"/><line class="guide" x1="255" y1="32" x2="255" y2="162"/>
+                      <line class="guide" x1="34" y1="75" x2="366" y2="75"/><line class="guide" x1="34" y1="119" x2="366" y2="119"/>
+                      <circle class="ink o6" cx="200" cy="86" r="19"/>
+                      <path class="ink o6" d="M160 162c0-34 18-50 40-50s40 16 40 50z"/>
+                      <rect class="focus" x="174" y="58" width="52" height="56" rx="4"/>
+                      <path class="vf" d="M44 54V42h12M356 54V42h-12M44 140v12h12M356 140v12h-12"/>
+                      <circle class="rec" cx="66" cy="60" r="5"/>
+                      <text class="tx sm" x="76" y="64">REC</text>
+                      <text class="tx sm mono" x="344" y="64" text-anchor="end">00:00:24:12</text>
+                    </g>
+                    <g class="fl fl-2">
+                      <rect class="pn sh" x="24" y="180" width="352" height="38" rx="10"/>
+                      <rect class="ac" x="36" y="188" width="82" height="9" rx="3"/>
+                      <rect class="ac o6" x="122" y="188" width="58" height="9" rx="3"/>
+                      <rect class="ac" x="184" y="188" width="104" height="9" rx="3"/>
+                      <rect class="ac o6" x="292" y="188" width="72" height="9" rx="3"/>
+                      <path class="wave-l" d="M36 208h8l3-4 3 8 3-6 3 4 3-3 3 2h10l3-5 3 7 3-4 3 3h12l3-6 3 8 3-5 3 3h14l3-4 3 6 3-3h16l3-5 3 7 3-4 3 2h18l3-6 3 8 3-4h20l3-3 3 5 3-2h22l3-5 3 6 3-3h24l3-4 3 5 3-2h30"/>
+                      <g class="playhead"><path class="ink-s" d="M60 184v30"/><path class="ac" d="M55 181h10l-5 6z"/></g>
+                    </g>
+                  </svg>
+                  <svg class="svc-wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 40V22C90 4 170 40 260 20S360 12 400 26V40Z"/></svg>
+                </div>
+                <span class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg></span>
+              </div>
+              <div class="svc-body">
+                <h3 class="svc-title">Video <span>Production</span></h3>
+                <p class="svc-desc">End-to-end production, from concept and script to shoot, edit and final delivery.</p>
+                <button class="svc-open" type="button" aria-expanded="false" aria-controls="svc-video-more">
+                  <span class="sr-only">What's included in Video Production</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <ul class="svc-tags"><li>Shooting</li><li>Script Writing</li><li>Editing</li></ul>
+              </div>
+              <div class="svc-detail" id="svc-video-more" inert>
+                <button class="svc-close" type="button"><span class="sr-only">Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <p class="svc-detail-kicker">What's included</p>
+                <h4>Video <span>Production</span></h4>
+                <dl>
+                  <div><dt>Video shooting</dt><dd>Brand films, product shoots, testimonials and reels with our own crew and kit.</dd></div>
+                  <div><dt>Script writing</dt><dd>Concepts and scripts written for the platform and the few seconds you have.</dd></div>
+                  <div><dt>Video editing</dt><dd>Editing, colour, motion graphics and sound, cut for every aspect ratio.</dd></div>
+                </dl>
+                <a class="svc-link" href="#contact">Plan a shoot <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </li>
+
+          <!-- 5. AI & Automation -->
+          <li class="svc" id="svc-ai" style="--c: var(--c5)">
+            <article class="svc-card">
+              <div class="svc-media" aria-hidden="true">
+                <div class="svc-art">
+                  <svg class="scene" viewBox="0 0 400 236">
+                    <g class="edges">
+                      <path id="ai-e1" d="M110 56C146 56 150 100 168 106"/>
+                      <path id="ai-e2" d="M110 172C146 172 150 132 168 126"/>
+                      <path id="ai-e3" d="M232 106C250 100 254 56 290 56"/>
+                      <path id="ai-e4" d="M232 126C250 132 254 172 290 172"/>
+                      <path id="ai-e5" d="M200 156V170"/>
+                    </g>
+                    <circle class="pulse-c" r="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#ai-e1"/></animateMotion></circle>
+                    <circle class="pulse-c" r="4"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#ai-e2"/></animateMotion></circle>
+                    <circle class="pulse-c" r="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#ai-e3"/></animateMotion></circle>
+                    <circle class="pulse-c" r="4"><animateMotion dur="2.4s" begin="2s" repeatCount="indefinite"><mpath href="#ai-e4"/></animateMotion></circle>
+                    <circle class="pulse-c" r="4"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite"><mpath href="#ai-e5"/></animateMotion></circle>
+                    <circle class="halo" cx="200" cy="116" r="46"/>
+                    <rect class="pn chip" x="168" y="84" width="64" height="64" rx="14"/>
+                    <path class="pins" d="M184 84v-8M200 84v-8M216 84v-8M184 148v8M216 148v8M168 100h-8M168 132h-8M232 100h8M232 132h8"/>
+                    <rect class="ac" x="182" y="98" width="36" height="36" rx="8"/>
+                    <text class="tx tx-chip" x="200" y="121" text-anchor="middle">AI</text>
+                    <g class="fl"><rect class="pn sh" x="34" y="38" width="76" height="36" rx="10"/><circle class="sf" cx="52" cy="56" r="8"/><text class="tx sm" x="66" y="60">CRM</text></g>
+                    <g class="fl fl-2"><rect class="pn sh" x="34" y="154" width="76" height="36" rx="10"/><circle class="sf" cx="52" cy="172" r="8"/><text class="tx sm" x="66" y="176">Inbox</text></g>
+                    <g class="fl fl-3"><rect class="pn sh" x="290" y="38" width="80" height="36" rx="10"/><circle class="ok" cx="308" cy="56" r="5"/><text class="tx sm" x="320" y="60">Reply</text></g>
+                    <g class="fl"><rect class="pn sh" x="290" y="154" width="80" height="36" rx="10"/><circle class="ok" cx="308" cy="172" r="5"/><text class="tx sm" x="320" y="176">Report</text></g>
+                    <g class="fl fl-2"><rect class="pn sh" x="156" y="170" width="88" height="26" rx="13"/><text class="tx sm" x="200" y="187" text-anchor="middle">−12 hrs/week</text></g>
+                  </svg>
+                  <svg class="svc-wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 40V14C70 30 150 36 230 18S350 8 400 24V40Z"/></svg>
+                </div>
+                <span class="svc-icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><path d="M10 14.5l2-5 2 5M10.7 13h2.6"/></svg></span>
+              </div>
+              <div class="svc-body">
+                <h3 class="svc-title">AI &amp; <span>Automation</span></h3>
+                <p class="svc-desc">AI agents and automations that save time, cut costs and scale your operations.</p>
+                <button class="svc-open" type="button" aria-expanded="false" aria-controls="svc-ai-more">
+                  <span class="sr-only">What's included in AI and Automation</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <ul class="svc-tags"><li>AI Agents</li><li>Workflows</li><li>Process Automation</li></ul>
+              </div>
+              <div class="svc-detail" id="svc-ai-more" inert>
+                <button class="svc-close" type="button"><span class="sr-only">Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <p class="svc-detail-kicker">What's included</p>
+                <h4>AI &amp; <span>Automation</span></h4>
+                <dl>
+                  <div><dt>AI agents</dt><dd>Assistants that answer customers, qualify leads and draft content, connected to your own data.</dd></div>
+                  <div><dt>Workflow automation</dt><dd>Connect your CRM, forms, sheets and inboxes so data moves without copy and paste.</dd></div>
+                  <div><dt>Business process automation</dt><dd>Map a process end to end, then automate approvals, reports and hand-offs.</dd></div>
+                </dl>
+                <a class="svc-link" href="#contact">Plan an automation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </li>
+
+          <!-- 6. Print & Packaging -->
+          <li class="svc" id="svc-print" style="--c: var(--c6)">
+            <article class="svc-card">
+              <div class="svc-media" aria-hidden="true">
+                <div class="svc-art">
+                  <svg class="scene" viewBox="0 0 400 236">
+                    <ellipse class="shadow-e" cx="140" cy="204" rx="70" ry="12"/>
+                    <g class="fl">
+                      <polygon class="bx-in" points="140,78 204,110 140,142 76,110"/>
+                      <polygon class="bx-l" points="76,110 140,142 140,206 76,174"/>
+                      <polygon class="bx-r" points="140,142 204,110 204,174 140,206"/>
+                      <path class="foil" d="M172 140l16-8 0 18-16 8zM172 140l16 10M188 132l-16 18"/>
+                      <polygon class="label" points="88,136 128,156 128,176 88,156"/>
+                      <polygon class="ac" points="94,143 112,152 112,156 94,147"/>
+                    </g>
+                    <g class="lid">
+                      <polygon class="bx-top" points="140,50 210,85 140,120 70,85"/>
+                      <polygon class="bx-l" points="70,85 140,120 140,130 70,95"/>
+                      <polygon class="bx-r" points="140,120 210,85 210,95 140,130"/>
+                      <path class="foil" d="M140 70l24 12-24 12-24-12z"/>
+                    </g>
+                    <g class="fl fl-2">
+                      <polygon class="pn" points="240,58 284,70 284,176 240,164"/>
+                      <polygon class="pn shade" points="284,70 328,58 328,164 284,176"/>
+                      <polygon class="pn" points="328,58 372,70 372,176 328,164"/>
+                      <polygon class="ac o6" points="248,72 276,80 276,112 248,104"/>
+                      <polygon class="ink o5" points="248,118 276,126 276,130 248,122"/>
+                      <polygon class="ink o5" points="248,128 268,134 268,138 248,132"/>
+                      <polygon class="ac" points="292,82 320,74 320,78 292,86"/>
+                      <polygon class="ink o5" points="292,94 320,86 320,90 292,98"/>
+                      <polygon class="ink o5" points="292,104 314,98 314,102 292,108"/>
+                      <polygon class="sf" points="336,74 364,82 364,140 336,132"/>
+                    </g>
+                    <g class="fl fl-3">
+                      <circle cx="262" cy="190" r="8" fill="#06B6D4"/>
+                      <circle cx="282" cy="190" r="8" fill="#EC4899"/>
+                      <circle cx="302" cy="190" r="8" fill="#FACC15"/>
+                      <circle class="ink-k" cx="322" cy="190" r="8"/>
+                      <g class="reg"><circle cx="352" cy="190" r="8"/><path d="M340 190h24M352 178v24"/></g>
+                    </g>
+                  </svg>
+                  <svg class="svc-wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 40V18C80 36 160 2 250 14S360 30 400 10V40Z"/></svg>
+                </div>
+                <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9M8 5.3l8 4.5"/></svg></span>
+              </div>
+              <div class="svc-body">
+                <h3 class="svc-title">Print &amp; <span>Packaging</span></h3>
+                <p class="svc-desc">Packaging and print that bring your brand to life, on the shelf and in hand.</p>
+                <button class="svc-open" type="button" aria-expanded="false" aria-controls="svc-print-more">
+                  <span class="sr-only">What's included in Print and Packaging</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <ul class="svc-tags"><li>Packaging</li><li>Commercial Print</li><li>Collaterals</li></ul>
+              </div>
+              <div class="svc-detail" id="svc-print-more" inert>
+                <button class="svc-close" type="button"><span class="sr-only">Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <p class="svc-detail-kicker">What's included</p>
+                <h4>Print &amp; <span>Packaging</span></h4>
+                <dl>
+                  <div><dt>Packaging design</dt><dd>Structure and artwork for boxes, labels and pouches that stand out on a shelf.</dd></div>
+                  <div><dt>Commercial printing</dt><dd>Managed print runs with proofing and quality checks, from small batches to volume.</dd></div>
+                  <div><dt>Marketing collaterals</dt><dd>Brochures, catalogues, stationery, standees and event material.</dd></div>
+                </dl>
+                <a class="svc-link" href="#contact">Plan a print run <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <div class="svc-cta">
+          <div class="svc-cta-dots" aria-hidden="true"><i style="--c:var(--c1)"></i><i style="--c:var(--c2)"></i><i style="--c:var(--c3)"></i><i style="--c:var(--c4)"></i><i style="--c:var(--c5)"></i><i style="--c:var(--c6)"></i></div>
+          <p><strong>Need more than one?</strong> Most clients do. One team, one plan and one report across every discipline.</p>
+          <a class="btn btn-solid" href="#contact">Plan a combined brief <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section></main></body></html>
