@@ -1856,3 +1856,54 @@ button { font: inherit; color: inherit; }
 @media (max-width: 640px) {
   .contact-aside .stage, .contact-aside .orbit-caption { display: none; }
 }
+
+/* ---------- Contact card fitted to phones ---------- */
+@media (max-width: 640px) {
+  .contact-aside { padding: 16px; border-radius: 24px; }
+  .status { align-self: stretch; justify-content: center; margin-top: 0; padding: 9px 12px; font-size: .78rem; white-space: nowrap; }
+  .reach { gap: 8px; padding-top: 14px; }
+  .reach li {
+    gap: 0; padding-right: 6px; border-radius: 18px;
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+  }
+  .reach-link { gap: 12px; padding: 10px; background: none; border: 0; border-radius: 18px; }
+  .reach-link:hover { translate: none; background: none; }
+  .reach-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .reach-icon svg { width: 18px; height: 18px; }
+  .reach-link > span:last-child { font-size: .92rem; white-space: nowrap; overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; }
+  .reach-link small { font-size: .64rem; margin-bottom: 2px; }
+  .copy { width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+  .copy svg { width: 17px; height: 17px; }
+}
+
+/* ---------- Brief form fitted to phones: compact, thumb-friendly ---------- */
+@media (max-width: 640px) {
+  .brief { padding: 18px 14px 16px; border-radius: 22px; }
+  .brief-progress { height: 5px; }
+  .brief-progress-label { margin-top: 6px; font-size: .76rem; }
+  .brief-block { margin-top: 18px; }
+  .brief-block legend { font-size: .98rem; gap: 8px; margin-bottom: 10px; }
+  .brief-block legend b { width: 22px; height: 22px; font-size: .72rem; }
+
+  /* Services: 3×2 tiles, dot on top, name below */
+  .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .chip span {
+    flex-direction: column; justify-content: center; gap: 6px;
+    min-height: 66px; padding: 10px 6px; border-radius: 14px;
+    font-size: .78rem; line-height: 1.2; text-align: center;
+  }
+  .chip i { width: 8px; height: 8px; }
+  .chip:hover span { transform: none; }
+  .chip input:checked + span { box-shadow: 0 8px 18px -10px var(--c); }
+
+  /* Fields: shorter boxes, tighter rhythm (16px text keeps iOS from zooming) */
+  .fields { gap: 8px; }
+  .field input, .field textarea { padding: 19px 14px 6px; border-radius: 14px; line-height: 1.3; }
+  .field textarea { height: 78px; min-height: 78px; }
+  .field label { left: 15px; top: 14px; font-size: .92rem; }
+  .field .err { font-size: .74rem; margin-top: 4px; }
+
+  .brief-foot { margin-top: 16px; gap: 8px; }
+  .brief-send { min-height: 50px; }
+  .brief-note { width: 100%; max-width: none; text-align: center; font-size: .76rem; }
+}

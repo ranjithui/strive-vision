@@ -1,0 +1,18 @@
+/* DRAFT (not live yet): contact card fitted to phones */
+@media (max-width: 640px) {
+  .contact-aside { padding: 16px; border-radius: 24px; }
+  .status { align-self: stretch; justify-content: center; margin-top: 0; padding: 9px 12px; font-size: .78rem; white-space: nowrap; }
+  .reach { gap: 8px; padding-top: 14px; }
+  .reach li {
+    gap: 0; padding-right: 6px; border-radius: 18px;
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+  }
+  .reach-link { gap: 12px; padding: 10px; background: none; border: 0; border-radius: 18px; }
+  .reach-link:hover { translate: none; background: none; }
+  .reach-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .reach-icon svg { width: 18px; height: 18px; }
+  .reach-link > span:last-child { font-size: .92rem; white-space: nowrap; overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; }
+  .reach-link small { font-size: .64rem; margin-bottom: 2px; }
+  .copy { width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+  .copy svg { width: 17px; height: 17px; }
+}
