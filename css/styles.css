@@ -1994,3 +1994,35 @@ img.brand-mark { object-fit: contain; display: block; }
   main > .contact { padding-block: 72px; }
   main + .site-footer, main ~ footer { margin-top: 28px; }
 }
+
+/* ===== Mobile: brief services as tick-box rows =====
+   The tap tiles left people unsure whether a service was picked. On phones each
+   service is a row with a real-looking tick box, plus a hint that several can be picked. */
+.chips-hint { display: none; }
+@media (max-width: 640px) {
+  .chips-hint { display: block; margin: -4px 0 10px; font-size: .8rem; color: var(--muted); }
+  .chips { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chip span {
+    flex-direction: row; justify-content: flex-start; align-items: center; gap: 10px;
+    min-height: 52px; padding: 10px 10px 10px 12px;
+    border-radius: 14px; font-size: .84rem; line-height: 1.2; text-align: left;
+    background: var(--surface);
+  }
+  /* the coloured dot becomes the tick box */
+  .chip i {
+    flex: none; position: relative; width: 20px; height: 20px; border-radius: 6px;
+    background: transparent; border: 2px solid color-mix(in srgb, var(--c) 70%, var(--line-strong));
+    transition: background-color .2s, border-color .2s;
+  }
+  .chip i::after {
+    content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px;
+    border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0);
+    transition: transform .2s var(--ease);
+  }
+  .chip input:checked + span {
+    background: color-mix(in srgb, var(--c) 12%, var(--surface)); border-color: var(--c);
+    color: var(--text); box-shadow: none;
+  }
+  .chip input:checked + span i { background: var(--c); border-color: var(--c); transform: none; }
+  .chip input:checked + span i::after { transform: rotate(45deg) scale(1); }
+}

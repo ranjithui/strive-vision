@@ -1,0 +1,17 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,700;1,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css?v=18"><link rel="stylesheet" href="brief-checkbox.css">
+<style>body{margin:0;padding:14px 12px;background:var(--bg)}</style></head>
+<body><div id="w"><form class="brief" onsubmit="return false"><div class="brief-progress"><span id="bar"></span></div><p class="brief-progress-label"><span id="pct">0%</span> of your brief done</p><fieldset class="brief-block">
+              <legend><b>1</b> What do you need?</legend>
+              <div class="chips">
+                <label class="chip" style="--c:var(--c1)"><input type="checkbox" name="services" value="Digital Marketing" data-s="marketing"><span><i></i>Digital Marketing</span></label>
+                <label class="chip" style="--c:var(--c2)"><input type="checkbox" name="services" value="Web & Software" data-s="web"><span><i></i>Web &amp; Software</span></label>
+                <label class="chip" style="--c:var(--c3)"><input type="checkbox" name="services" value="Branding & Creative" data-s="branding"><span><i></i>Branding &amp; Creative</span></label>
+                <label class="chip" style="--c:var(--c4)"><input type="checkbox" name="services" value="Video Production" data-s="video"><span><i></i>Video Production</span></label>
+                <label class="chip" style="--c:var(--c5)"><input type="checkbox" name="services" value="AI & Automation" data-s="ai"><span><i></i>AI &amp; Automation</span></label>
+                <label class="chip" style="--c:var(--c6)"><input type="checkbox" name="services" value="Print & Packaging" data-s="print"><span><i></i>Print &amp; Packaging</span></label>
+              </div>
+            </fieldset></form></div>
+<script>var m=location.hash.slice(1);if(m!=='now'){w.className='ck';document.querySelector('legend').insertAdjacentHTML('afterend','<small class="chips-hint">Tick all that apply. You can pick more than one.</small>');}
+if(m==='picked'){['Web & Software','AI & Automation'].forEach(function(v){document.querySelector('input[value="'+v+'"]').checked=true});bar.style.setProperty('--pct','25%');pct.textContent='25%';}</script></body></html>
