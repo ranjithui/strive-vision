@@ -1622,6 +1622,7 @@ button { font: inherit; color: inherit; }
   .nav.is-open a:nth-child(3) { transition-delay: .15s; }
   .nav.is-open a:nth-child(4) { transition-delay: .2s; }
   .nav.is-open a:nth-child(5) { transition-delay: .25s; }
+  .nav.is-open a:nth-child(6) { transition-delay: .3s; }
   html.menu-open { overflow: hidden; }
   html.menu-open .site-header { background: transparent; backdrop-filter: none; border-color: transparent; }
 }

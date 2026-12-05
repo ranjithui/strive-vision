@@ -20,7 +20,8 @@
     ['.svc-grid', true],
     ['.ind-list', true],
     ['.work-grid', true],
-    ['.contact-grid', true]
+    ['.contact-grid', true],
+    ['[data-reveal]', true]
   ];
   var revealTargets = [];
   groups.forEach(function (g) {
@@ -127,6 +128,7 @@
   /* ---------- Portfolio filter with animated re-layout (FLIP) ---------- */
   var filters = document.querySelectorAll('.filter');
   var gridEl = document.getElementById('workGrid');
+  if (!gridEl) return; // pages without the portfolio (e.g. About)
   var projects = Array.prototype.slice.call(gridEl.querySelectorAll('.project'));
   var empty = document.getElementById('workEmpty');
   var busy = false;
