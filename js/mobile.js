@@ -50,7 +50,6 @@
     return { build: build, el: el };
   }
 
-  rail(document.querySelector('.ind-list'));
   rail(document.querySelector('.pj-steps'));
   var work = rail(document.getElementById('workGrid'));
   // First build once layout (and fonts) have settled

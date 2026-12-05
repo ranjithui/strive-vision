@@ -1829,3 +1829,24 @@ button { font: inherit; color: inherit; }
   html:has(.svc.is-open) { overflow: hidden; }
   html:has(.svc.is-open) .m-dock { transform: translateY(140%); opacity: 0; }
 }
+
+/* ---------- Industries on phones: 2-column pills (picture + name) ---------- */
+@media (max-width: 640px) {
+  .ind-section .eyebrow { white-space: nowrap; letter-spacing: .22em; font-size: .78rem; gap: 12px; }
+  .ind-section .eyebrow::before, .ind-section .eyebrow::after { width: 24px; flex: none; }
+  .ind-list {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: none;
+    grid-auto-flow: row; grid-auto-columns: auto; gap: 10px;
+    overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none;
+  }
+  .ind-list + .m-dots { display: none; }
+  .ind, .ind[data-area] {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 64px; padding: 6px 12px 6px 6px; border-radius: 999px;
+  }
+  .ind-art { order: -1; flex: none; align-self: center; width: 52px; height: 52px; border-radius: 50%; }
+  .ind-icon, .ind-text p, .ind-dots { display: none; }
+  .ind-list > .ind:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
+  .ind-text { padding: 0; }
+  .ind-text h3 { font-size: .82rem; line-height: 1.2; letter-spacing: -.01em; }
+}
