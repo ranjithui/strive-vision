@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><body style="margin:0"><iframe id="f" style="border:0;width:364px;height:800px"></iframe><pre id="out">pending</pre>
+<script>
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+fetch('../index.html?v=19').then(function(r){return r.text()}).then(function(html){
+  // test only: run animation frames on timers (a hidden pane pauses real frames)
+  html=html.replace('<head>','<head><base href="/"><script>window.requestAnimationFrame=function(cb){return setTimeout(function(){cb(performance.now())},16)};<\/script>');
+  f.srcdoc=html;
+});
+f.onload=async function(){
+  var w=f.contentWindow,d=w.document; if(!d.getElementById('workGrid')) return; d.documentElement.style.scrollBehavior='auto';
+  await sleep(1500);
+  var G=d.getElementById('workGrid'),F=d.querySelector('.filters'),L=d.querySelector('.ind-legend'),I=d.querySelector('.ind-list');
+  w.scrollTo(0,F.getBoundingClientRect().top+w.scrollY-150); await sleep(600);
+  var g1=G.scrollLeft,f1=F.scrollLeft; await sleep(2000); var g2=G.scrollLeft,f2=F.scrollLeft;
+  var vis=function(){return [].filter.call(G.children,function(c){return w.getComputedStyle(c).display!=='none'}).length};
+  var o=G.querySelector(':scope > .project'),c=G.querySelector(':scope > .is-clone'),p=c.offsetLeft-o.offsetLeft;
+  G.dispatchEvent(new w.WheelEvent('wheel')); G.scrollLeft=p+6; G.dispatchEvent(new w.Event('scroll')); await sleep(100); var wrapped=G.scrollLeft;
+  F.querySelector('.is-clone[data-filter="web"]').click(); await sleep(1200);
+  var webVis=vis(),h1=G.scrollLeft,fh1=F.scrollLeft; await sleep(800); var h2=G.scrollLeft,fh2=F.scrollLeft;
+  F.querySelector('.filter:not(.is-clone)[data-filter="all"]').click(); await sleep(3200);
+  var back=vis(),r1=G.scrollLeft; await sleep(800); var r2=G.scrollLeft;
+  w.scrollTo(0,L.getBoundingClientRect().top+w.scrollY-150); await sleep(400); var l1=L.scrollLeft,i1=I.scrollLeft; await sleep(1000);
+  document.getElementById('out').textContent=JSON.stringify({cards:[g1|0,g2|0],chips:[f1|0,f2|0],period:p|0,wrapped:wrapped|0,webVis:webVis,stillWhenFiltered:[(h1|0)===(h2|0),(fh1|0)===(fh2|0)],backToAll:back,resumes:r2>r1,industriesStillLoop:[L.scrollLeft>l1,I.scrollLeft>i1],overflow:d.documentElement.scrollWidth});
+};
+</script></body></html>

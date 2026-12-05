@@ -1952,3 +1952,32 @@ button { font: inherit; color: inherit; }
   .ind-list > .is-clone { display: flex; }
   .ind-list > .ind:last-child { grid-column: auto; justify-self: stretch; width: auto; }
 }
+
+/* ---------- Selected work on phones: filter chips + project cards that scroll on their own ---------- */
+.filters > .is-clone, .work-grid > .is-clone { display: none; }
+@media (max-width: 640px) {
+  .filters > .is-clone { display: inline-flex; }
+  .work-grid:not(.is-filtered) > .is-clone { display: block; }
+  .filters {
+    gap: 6px; padding-block: 4px 6px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .filter { min-height: 32px; padding: 0 12px; gap: 6px; font-size: .78rem; }
+  .filter[style]::before { width: 7px; height: 7px; }
+  .work-grid {
+    scroll-snap-type: none; gap: 12px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .work-grid > * { flex-basis: 76%; }
+  .work-grid .cover, .span-wide .cover { aspect-ratio: 4 / 3; }
+  .project-meta { padding: 12px 2px 4px; }
+  .project-meta h3 { font-size: 1.02rem; }
+  .project-meta p { font-size: .86rem; }
+  .work-grid + .m-dots { display: none; }
+}
+
+/* Logo image: square PNG mark; lift it on the dark theme so the deep purple stays visible */
+img.brand-mark { object-fit: contain; display: block; }
+[data-theme="dark"] img.brand-mark { filter: brightness(1.9) saturate(1.15) drop-shadow(0 0 6px rgba(150, 110, 255, .35)); }

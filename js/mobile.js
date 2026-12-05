@@ -51,20 +51,10 @@
   }
 
   rail(document.querySelector('.pj-steps'));
-  var work = rail(document.getElementById('workGrid'));
   // First build once layout (and fonts) have settled
   requestAnimationFrame(function () { dispatchEvent(new Event('resize')); });
   addEventListener('load', function () { dispatchEvent(new Event('resize')); });
 
-  // Portfolio filter: rebuild dots and return to the first card
-  document.querySelectorAll('.filter').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      setTimeout(function () {
-        work.el.scrollTo({ left: 0, behavior: 'smooth' });
-        work.build();
-      }, 320);
-    });
-  });
 
   /* ---------- Endless auto-scroll strips (phones) ----------
      Appends hidden copies of the items so the strip loops with no visible seam.
@@ -141,6 +131,25 @@
   if (indList) autoLoop(indList, Array.prototype.slice.call(indList.querySelectorAll(':scope > .ind')), {
     speed: 22, sets: 2
   });
+
+  // Selected work: filter row (stops while a filter other than "All" is on)
+  var workFilters = document.querySelector('.filters');
+  var workGrid = document.getElementById('workGrid');
+  if (workFilters) autoLoop(workFilters, Array.prototype.slice.call(workFilters.querySelectorAll(':scope > .filter')), {
+    speed: 26, sets: 1, forwardClick: true,
+    isPaused: function () { return !!(workGrid && workGrid.classList.contains('is-filtered')); }
+  });
+  // Selected work: project cards. A filter hides the copies (CSS) and stops the motion,
+  // so only the matching projects show; back to "All" and the loop picks up again.
+  if (workGrid) {
+    autoLoop(workGrid, Array.prototype.slice.call(workGrid.querySelectorAll(':scope > .project')), {
+      speed: 24, sets: 1,
+      isPaused: function () { return workGrid.classList.contains('is-filtered'); }
+    });
+    if (workFilters) workFilters.addEventListener('click', function () {
+      setTimeout(function () { workGrid.scrollTo({ left: 0, behavior: 'smooth' }); }, 300);
+    });
+  }
 
   /* ---------- Services (phones): tap outside the details sheet to close it ---------- */
   document.querySelectorAll('.svc').forEach(function (li) {
