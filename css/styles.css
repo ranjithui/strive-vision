@@ -1923,3 +1923,32 @@ button { font: inherit; color: inherit; }
   .hero .play-btn { flex: 0 1 auto; font-size: clamp(.68rem, 3.2vw, .92rem); }
   .hero .play-btn .ring { width: 32px; height: 32px; }
 }
+
+/* ---------- Industries filter row on phones: smaller chips that scroll on their own ---------- */
+.ind-legend .is-clone { display: none; }
+@media (max-width: 640px) {
+  .ind-legend .is-clone { display: list-item; }
+  .ind-legend {
+    gap: 6px; margin-bottom: 26px; padding-block: 4px 6px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .ind-legend button { gap: 6px; padding: 6px 11px; font-size: .76rem; }
+  .ind-legend i { width: 7px; height: 7px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 22%, transparent); }
+  .ind-legend button:hover, .ind-legend button.is-on, .ind-legend button[aria-pressed="true"] { transform: none; }
+}
+
+/* ---------- Industry cards on phones: two-row strip that scrolls on its own ---------- */
+.ind-list > .is-clone { display: none; }
+@media (max-width: 640px) {
+  .ind-list {
+    grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 60%; gap: 10px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: none; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .ind-list > .is-clone { display: flex; }
+  .ind-list > .ind:last-child { grid-column: auto; justify-self: stretch; width: auto; }
+}

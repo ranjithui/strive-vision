@@ -66,6 +66,82 @@
     });
   });
 
+  /* ---------- Endless auto-scroll strips (phones) ----------
+     Appends hidden copies of the items so the strip loops with no visible seam.
+     Copies mirror the real item's classes (selected / dimmed) and forward taps to it.
+     `sets` = copies to add: 1 for a single row; 2 for a two-row grid with an odd count.
+     Pauses while touched (and 2.5s after), off-screen, in a hidden tab, or when `isPaused()` says so. */
+  function autoLoop(strip, items, opts) {
+    if (!strip || !items.length) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var speed = opts.speed || 28, sets = opts.sets || 1;
+    var firstCopy = null;
+
+    for (var k = 0; k < sets; k++) {
+      items.forEach(function (it, i) {
+        var c = it.cloneNode(true);
+        c.classList.add('is-clone');
+        c.setAttribute('aria-hidden', 'true');
+        c.removeAttribute('tabindex');
+        c.querySelectorAll('button, a, [tabindex]').forEach(function (n) { n.tabIndex = -1; });
+        var src = opts.mirror ? opts.mirror(it) : it, dst = opts.mirror ? opts.mirror(c) : c;
+        new MutationObserver(function () {
+          dst.className = src.className + (dst === c ? ' is-clone' : '');
+          if (src.hasAttribute('aria-pressed')) dst.setAttribute('aria-pressed', src.getAttribute('aria-pressed'));
+        }).observe(src, { attributes: true, attributeFilter: ['class', 'aria-pressed'] });
+        if (opts.forwardClick) dst.addEventListener('click', function () { src.click(); });
+        strip.appendChild(c);
+        if (k === sets - 1 && i === 0) firstCopy = c;   // the loop restarts at the last copy set
+      });
+    }
+
+    var pos = 0, last = 0, holdUntil = 0, touching = false, inView = false;
+    function period() { return firstCopy.offsetLeft - items[0].offsetLeft; }
+    function wrap() {
+      var p = period();
+      if (p > 0 && strip.scrollLeft >= p) strip.scrollLeft -= p;
+      pos = strip.scrollLeft;
+    }
+    function paused() {
+      return reduce || !small.matches || !inView || touching || document.hidden ||
+        performance.now() < holdUntil || (opts.isPaused && opts.isPaused());
+    }
+    function tick(t) {
+      var dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
+      last = t;
+      if (!paused()) {
+        pos += speed * dt;
+        strip.scrollLeft = pos;
+        if (strip.scrollLeft >= period()) wrap();
+      } else pos = strip.scrollLeft;
+      requestAnimationFrame(tick);
+    }
+    function hold() { holdUntil = performance.now() + 2500; }
+    strip.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+    strip.addEventListener('touchend', function () { touching = false; hold(); }, { passive: true });
+    strip.addEventListener('pointerdown', hold);
+    strip.addEventListener('wheel', hold, { passive: true });
+    strip.addEventListener('scroll', function () { if (touching || performance.now() < holdUntil) wrap(); }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(strip);
+    } else inView = true;
+    requestAnimationFrame(tick);
+  }
+
+  // Industries: service filter row (stops while a service is selected, so it stays in view)
+  var legend = document.querySelector('.ind-legend');
+  if (legend) autoLoop(legend, Array.prototype.slice.call(legend.children), {
+    speed: 28, sets: 1, forwardClick: true,
+    mirror: function (li) { return li.querySelector('button'); },
+    isPaused: function () { return !!legend.querySelector('button[aria-pressed="true"]'); }
+  });
+
+  // Industries: the cards themselves, in a two-row strip (9 cards → 2 copy sets so rows line up)
+  var indList = document.querySelector('.ind-list');
+  if (indList) autoLoop(indList, Array.prototype.slice.call(indList.querySelectorAll(':scope > .ind')), {
+    speed: 22, sets: 2
+  });
+
   /* ---------- Services (phones): tap outside the details sheet to close it ---------- */
   document.querySelectorAll('.svc').forEach(function (li) {
     li.addEventListener('click', function (e) {
