@@ -162,6 +162,10 @@ function drawStep(ctx, w, h, step, light) {
   ctx.fillText(step.l2, x0 + isz + gap, h * 0.67);
 }
 
+const brandIcon = new Image();
+brandIcon.src = new URL('../images/icon.png', import.meta.url).href;
+brandIcon.addEventListener('load', () => { try { applyTheme(); } catch (e) { /* scene not built yet; first applyTheme will draw it */ } });
+
 function drawLogo(ctx, w, h, light) {
   const tri = h * 0.62;
   ctx.font = `800 ${h * 0.4}px ${FONT}`;
@@ -169,20 +173,14 @@ function drawLogo(ctx, w, h, light) {
   const tw = ctx.measureText(title).width;
   const total = tri + h * 0.14 + tw;
   const x0 = w / 2 - total / 2;
-  // triangle mark
-  const grd = ctx.createLinearGradient(x0, 0, x0 + tri, tri);
-  grd.addColorStop(0, '#22D3EE'); grd.addColorStop(0.5, '#8B5CF6'); grd.addColorStop(1, '#3B82F6');
-  ctx.save();
-  ctx.strokeStyle = grd; ctx.lineWidth = h * 0.06; ctx.lineJoin = 'round';
-  if (!light) { ctx.shadowColor = '#8B5CF6'; ctx.shadowBlur = 20; }
-  const cy = h * 0.5;
-  ctx.beginPath();
-  ctx.moveTo(x0 + tri / 2, cy - tri / 2);
-  ctx.lineTo(x0 + tri, cy + tri / 2);
-  ctx.lineTo(x0, cy + tri / 2);
-  ctx.closePath();
-  ctx.stroke();
-  ctx.restore();
+  // brand mark (images/icon.png), repainted once the image has loaded
+  if (brandIcon.complete && brandIcon.naturalWidth) {
+    ctx.save();
+    if (!light) { ctx.filter = 'brightness(1.9) saturate(1.15)'; ctx.shadowColor = '#8B5CF6'; ctx.shadowBlur = 20; }
+    const isz = tri * 1.15;
+    ctx.drawImage(brandIcon, x0 + tri / 2 - isz / 2, h * 0.5 - isz / 2, isz, isz);
+    ctx.restore();
+  }
   ctx.fillStyle = light ? '#18123F' : '#ffffff';
   if (!light) { ctx.shadowColor = 'rgba(167,139,250,.8)'; ctx.shadowBlur = 16; }
   ctx.textBaseline = 'alphabetic';

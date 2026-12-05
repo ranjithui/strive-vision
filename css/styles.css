@@ -1981,3 +1981,16 @@ button { font: inherit; color: inherit; }
 /* Logo image: square PNG mark; lift it on the dark theme so the deep purple stays visible */
 img.brand-mark { object-fit: contain; display: block; }
 [data-theme="dark"] img.brand-mark { filter: brightness(1.9) saturate(1.15) drop-shadow(0 0 6px rgba(150, 110, 255, .35)); }
+
+/* ===== Mobile: clear gap between page sections =====
+   Sections used to butt straight into each other on phones. Space them apart and
+   round the tinted ones so each reads as its own block. Phones only. */
+@media (max-width: 640px) {
+  main > section + section { margin-top: 28px; }
+  main > .section { padding-block: 64px; }
+  main > .ind-section,
+  main > .process,
+  main > .contact { border-radius: 28px; overflow: clip; }
+  main > .contact { padding-block: 72px; }
+  main + .site-footer, main ~ footer { margin-top: 28px; }
+}
