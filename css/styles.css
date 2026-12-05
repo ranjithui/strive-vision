@@ -1850,3 +1850,8 @@ button { font: inherit; color: inherit; }
   .ind-text { padding: 0; }
   .ind-text h3 { font-size: .82rem; line-height: 1.2; letter-spacing: -.01em; }
 }
+
+/* ---------- Contact on phones: hide the live project dashboard ---------- */
+@media (max-width: 640px) {
+  .contact-aside .stage, .contact-aside .orbit-caption { display: none; }
+}
