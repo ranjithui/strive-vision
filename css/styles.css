@@ -1755,3 +1755,30 @@ button { font: inherit; color: inherit; }
   .footer-brand, .footer-top > .footer-col:last-child { grid-column: 1 / -1; }
   .footer-bottom { flex-direction: column-reverse; align-items: flex-start; padding-bottom: 96px; }
 }
+
+/* ---------- Hero copy alignment on phones (one-line kicker, CTAs side by side) ---------- */
+@media (max-width: 560px) {
+  .hero .hero-kicker {
+    white-space: nowrap; gap: 10px;
+    font-size: clamp(.56rem, 2.75vw, .78rem); letter-spacing: .1em;
+    max-width: none;
+  }
+  .hero .hero-kicker::after { flex: 1; min-width: 24px; width: auto; }
+  .hero .hero-ctas {
+    flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 0;
+    max-width: none;
+  }
+  .hero .hero-ctas .btn {
+    width: auto; flex: none;
+    min-height: 44px; padding: 0 12px 0 14px; gap: 6px;
+    font-size: clamp(.7rem, 3.4vw, .92rem); white-space: nowrap;
+  }
+  .hero .hero-ctas .btn svg { width: 16px; height: 16px; }
+  .hero .play-btn {
+    align-self: center; flex: 1 1 auto; min-width: 0;
+    gap: 8px; margin-left: 10px; padding-left: 10px;
+    border-left: 1px solid var(--line-strong);
+    font-size: clamp(.7rem, 3.4vw, .92rem); line-height: 1.2; text-align: left;
+  }
+  .hero .play-btn .ring { width: 34px; height: 34px; flex: none; }
+}
