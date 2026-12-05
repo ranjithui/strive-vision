@@ -2026,3 +2026,23 @@ img.brand-mark { object-fit: contain; display: block; }
   .chip input:checked + span i { background: var(--c); border-color: var(--c); transform: none; }
   .chip input:checked + span i::after { transform: rotate(45deg) scale(1); }
 }
+
+/* ===== Mobile: smaller "How a project runs" step cards ===== */
+@media (max-width: 640px) {
+  .process-head .eyebrow { white-space: nowrap; letter-spacing: .22em; font-size: .78rem; gap: 12px; }
+  .process-head .eyebrow::before, .process-head .eyebrow::after { width: 24px; flex: none; }
+
+  .pj-steps > * { flex-basis: 78%; }
+  .pj-steps { gap: 12px; }
+  .pstep { padding: 8px 8px 14px; border-radius: 20px; gap: 10px; }
+  .pstep-art.svc-art { aspect-ratio: 16 / 9; border-radius: 14px; }
+  .pstep-copy { padding-inline: 4px; }
+  .pstep-meta { gap: 10px; }
+  .pstep-num { font-size: 2rem; }
+  .pstep-when { font-size: .64rem; padding: 4px 9px; letter-spacing: .12em; }
+  .pstep h3 { font-size: 1.2rem; margin-top: 6px; }
+  .pstep-copy > p { font-size: .84rem; line-height: 1.45; margin-top: 4px; }
+  .pstep-out { gap: 5px; margin-top: 10px; }
+  .pstep-out li { font-size: .7rem; padding: 4px 8px; gap: 5px; }
+  .pstep-out li::before { width: 5px; height: 5px; }
+}
