@@ -62,7 +62,8 @@
     { label: 'Start a project', go: 'brief' },
     { label: 'How it works', go: 'process' },
     { label: 'Pricing', go: 'pricing' },
-    { label: 'Talk to a person', go: 'human' }
+    { label: 'Talk to a person', go: 'human' },
+    onHome ? { label: 'Take a guided tour', go: 'tour' } : { label: 'Take a guided tour', href: 'index.html#tour' }
   ];
 
   /* Topic answers. keys = words that trigger it when typed. */
@@ -265,6 +266,7 @@
 
   function go(key) {
     if (key === 'restart') return restart();
+    if (key === 'tour') { close(); window.dispatchEvent(new CustomEvent('sv-tour-start')); return; }
     if (key === 'brief') return startBrief();
     if (key === 'menu') return botSay(['What else can I help with?'], MAIN_CHIPS);
     if (key.indexOf('svc:') === 0) return showService(key.slice(4));

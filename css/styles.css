@@ -290,6 +290,32 @@ button { font: inherit; color: inherit; }
 .play-btn:hover .ring { border-color: #8B5CF6; transform: scale(1.08); }
 .play-btn[aria-pressed="true"] .ring { border-color: #8B5CF6; background: rgba(139, 92, 246, .15); }
 
+/* "Take a guided tour": starts the walking guide (js/tour.js, js/guide.js) */
+.tour-link {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 22px; padding: 8px 14px 8px 12px;
+  border-radius: 999px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: var(--muted); font: 500 var(--step--1)/1.25 var(--font-body);
+  cursor: pointer; text-align: left;
+  transition: border-color .2s, color .2s, transform .3s var(--ease);
+}
+.tour-link b { color: var(--text); font-weight: 700; }
+.tour-link svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.tour-link:hover { border-color: #8B5CF6; color: var(--text); }
+.tour-link:hover svg { transform: translateX(3px); }
+.tour-link-dot {
+  width: 8px; height: 8px; flex: none; border-radius: 50%; background: #4ADE80;
+  animation: tourPing 2.2s ease-out infinite;
+}
+@keyframes tourPing {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .55); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .tour-link-dot { animation: none; } }
+
 .hero-hint {
   position: absolute; right: var(--gutter); bottom: 112px;
   display: inline-flex; align-items: center; gap: 10px;
@@ -883,6 +909,58 @@ button { font: inherit; color: inherit; }
 .work-grid.is-filtered .project.span-wide { grid-column: auto; }
 .project.is-entering { animation: projIn .45s var(--ease) both; }
 @keyframes projIn { from { opacity: 0; transform: scale(.97); } }
+
+/* ---------- Clients: scrolling logo strip ---------- */
+.clients { padding-block: clamp(56px, 7vw, 96px) clamp(8px, 2vw, 24px); overflow: hidden; }
+.clients-head { text-align: center; margin-bottom: clamp(28px, 3.5vw, 44px); }
+.clients-head .eyebrow { justify-content: center; }
+.clients-head h2 { font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.4rem); font-weight: 800; letter-spacing: -.035em; margin-top: 10px; }
+.logo-marquee {
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.logo-marquee::before, .logo-marquee::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+.logo-marquee::before { top: 0; }
+.logo-marquee::after { bottom: 0; }
+.logo-track { display: flex; width: max-content; animation: logoScroll 38s linear infinite; }
+.logo-marquee:hover .logo-track { animation-play-state: paused; }
+@keyframes logoScroll { to { transform: translateX(-50%); } }
+.logo-group { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+.logo-item {
+  display: grid; place-items: center;
+  width: clamp(150px, 16vw, 210px); height: clamp(92px, 9vw, 116px);
+  padding: 0 clamp(18px, 2.4vw, 32px);
+  position: relative;
+}
+.logo-item + .logo-item::before, .logo-group + .logo-group .logo-item:first-child::before {
+  content: ""; position: absolute; left: 0; top: 30%; bottom: 30%; width: 1px; background: var(--line);
+}
+/* the logo is a mask, so every brand takes the same ink colour and the gradient on hover */
+.logo-mark {
+  display: block; width: 100%; height: 46px;
+  background: var(--text);
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  opacity: .55;
+  transition: opacity .4s var(--ease), transform .5s var(--ease), background-color .4s;
+}
+.logo-item:hover .logo-mark { opacity: 1; transform: scale(1.08); background: var(--grad); }
+@media (prefers-reduced-motion: reduce) {
+  .logo-track { animation: none; width: auto; justify-content: center; }
+  .logo-group[aria-hidden="true"] { display: none; }
+  .logo-group { flex-wrap: wrap; justify-content: center; }
+  .logo-group .logo-item:nth-child(n+6) { display: none; }
+  .logo-marquee { -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 640px) {
+  .logo-mark { height: 38px; }
+  .logo-track { animation-duration: 28s; }
+}
 
 .project-link { display: block; text-decoration: none; }
 .cover {
